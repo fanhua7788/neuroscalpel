@@ -1,0 +1,44 @@
+{
+  "run_name": "1L_lr1e-3_wd1.0",
+  "params": 38240,
+  "config": {
+    "vocab_size": 32,
+    "d_model": 64,
+    "n_layers": 1,
+    "n_heads": 4,
+    "d_ff": 128,
+    "max_seq_len": 8,
+    "ln_eps": 1e-05
+  },
+  "lr": 0.001,
+  "wd": 1.0,
+  "betas": [
+    0.9,
+    0.98
+  ],
+  "steps": 40000,
+  "seed": 1337,
+  "full_batch": true,
+  "train_ordered": 319,
+  "train_groups": 166,
+  "dev_ordered": 106,
+  "dev_groups": 55,
+  "snapshot_steps": [
+    0,
+    100,
+    200,
+    400,
+    800,
+    1200,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000,
+    20000,
+    30000,
+    40000
+  ],
+  "checkpoint_dir": "C:\\Users\\fu\\Desktop\\trae-contest\\neuroscalpel\\checkpoints\\clock_math\\1L_lr1e-3_wd1.0",
+  "locked_test_touched": false
+}

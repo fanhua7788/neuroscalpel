@@ -1,0 +1,85 @@
+{
+  "seed": 1337,
+  "vocab_size": 32,
+  "seq_min": 24,
+  "seq_max": 32,
+  "gap_min": 1,
+  "gap_max": 6,
+  "markov_rule": [
+    14,
+    31,
+    15,
+    9,
+    6,
+    21,
+    13,
+    12,
+    10,
+    0,
+    25,
+    20,
+    30,
+    26,
+    4,
+    16,
+    8,
+    29,
+    23,
+    3,
+    28,
+    7,
+    19,
+    17,
+    5,
+    11,
+    18,
+    2,
+    1,
+    24,
+    27,
+    22
+  ],
+  "markov_rule_cycle": {
+    "type": "single_32_cycle",
+    "length": 32
+  },
+  "n_train": 20000,
+  "induction_ratio": 0.8,
+  "n_train_ind": 16000,
+  "n_train_ctrl": 4000,
+  "n_dev_ind": 200,
+  "n_test_ind": 500,
+  "n_control_exhaustive": 288,
+  "control_exhaustive_role": "known_local_rule_exhaustive_control (已知局部规则穷举对照; NOT an unseen validation set)",
+  "rng_seed_streams": {
+    "train_induction": "seed + 100 + i, i=0..15999",
+    "train_control": "seed + 200 + i, i=0..3999",
+    "dev_ind": "seed + 1000000 + i, i=0..199",
+    "test_ind": "seed + 3000000 + i, i=0..499",
+    "pairs_test_j1": "corruption rng seed + 5000000 + i",
+    "pairs_test_j2": "corruption rng seed + 6000000 + i",
+    "pairs_dev_j2": "corruption rng seed + 7000000 + i"
+  },
+  "isolation": {
+    "n_train_ind": 16000,
+    "n_train_ctrl": 4000,
+    "n_dev_ind": 200,
+    "n_test_ind": 500,
+    "full_sequence_overlap": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "prefix_overlap_at_first_pred_pos": {
+      "dev_vs_train": 0,
+      "test_vs_train": 0,
+      "dev_vs_test": 0
+    },
+    "prefix_overlap_all_induction_points": {
+      "dev_vs_train": 0,
+      "test_vs_train": 0,
+      "dev_vs_test": 0
+    },
+    "prefix_definition": "prefix up to a pred_pos = tokens[:pred_pos + 1], inclusive of the prediction row token; first_pred_pos = induction_points[0]['pred_pos'] (j = 1).  Full sequence overlap compares complete token tuples.  Prefix counts are numbers of dev/test sequences whose prefix matches any sequence prefix of the other split."
+  }
+}

@@ -1,0 +1,7727 @@
+{
+  "schema_version": 1,
+  "specimen": "II_clock_math_mod23",
+  "project": "NeuroScalpel",
+  "task": {
+    "name": "clock_math_mod23",
+    "description": "Given [a, b, =], predict (a + b) mod 23 at pos=2",
+    "seq_len": 3,
+    "pred_pos": 2,
+    "mod": 23,
+    "eq_token": 23,
+    "vocab": "0..22 clock digits, 23 '=' symbol, 24..31 unused",
+    "target": "(a + b) % 23",
+    "n_ordered_problems_total": 529
+  },
+  "model": {
+    "name": "NeuroScalpel-ClockMath-1L4H",
+    "architecture": "decoder-only Transformer, Pre-LN, explicit FP32 causal self-attention",
+    "vocab_size": 32,
+    "d_model": 64,
+    "n_layers": 1,
+    "n_heads": 4,
+    "head_dim": 16,
+    "d_ff": 128,
+    "max_seq_len": 8,
+    "ln_eps": 1e-05,
+    "gelu": "approximate='tanh'",
+    "params": 38240,
+    "tensors": 22,
+    "head_labels": [
+      "L0H0",
+      "L0H1",
+      "L0H2",
+      "L0H3"
+    ]
+  },
+  "training": {
+    "run_name": "1L_lr2e-3_wd1.0",
+    "data_seed": 2026,
+    "train_seed": 1337,
+    "steps": 40000,
+    "full_batch": true,
+    "optimizer": "AdamW(lr=2e-3, betas=(0.9,0.98), weight_decay=1.0), full-batch 319 ordered train problems, constant LR",
+    "locked": true,
+    "retrained_after_freeze": false,
+    "curve_log": "reports/clock_math/runs/1L_lr2e-3_wd1.0/train.log",
+    "key_curve_points": [
+      {
+        "step": 0,
+        "train_loss": null,
+        "train_group_accuracy": 0.021084,
+        "train_legal_prob_sum": 0.690063,
+        "dev_loss": 4.037085,
+        "dev_group_accuracy": 0.027273,
+        "dev_legal_prob_sum": 0.691991,
+        "lr": 0.002,
+        "wall_s": 0.03
+      },
+      {
+        "step": 100,
+        "train_loss": 0.02031,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.997318,
+        "dev_loss": 6.22317,
+        "dev_group_accuracy": 0.0,
+        "dev_legal_prob_sum": 0.969641,
+        "lr": 0.002,
+        "wall_s": 0.62
+      },
+      {
+        "step": 200,
+        "train_loss": 0.0146,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.998139,
+        "dev_loss": 6.307769,
+        "dev_group_accuracy": 0.0,
+        "dev_legal_prob_sum": 0.974467,
+        "lr": 0.002,
+        "wall_s": 1.2
+      },
+      {
+        "step": 400,
+        "train_loss": 0.003022,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999438,
+        "dev_loss": 6.166943,
+        "dev_group_accuracy": 0.0,
+        "dev_legal_prob_sum": 0.976099,
+        "lr": 0.002,
+        "wall_s": 2.28
+      },
+      {
+        "step": 800,
+        "train_loss": 0.012335,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.998766,
+        "dev_loss": 5.553581,
+        "dev_group_accuracy": 0.0,
+        "dev_legal_prob_sum": 0.979334,
+        "lr": 0.002,
+        "wall_s": 4.48
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.01635,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.998796,
+        "dev_loss": 5.287982,
+        "dev_group_accuracy": 0.018182,
+        "dev_legal_prob_sum": 0.983437,
+        "lr": 0.002,
+        "wall_s": 6.68
+      },
+      {
+        "step": 2000,
+        "train_loss": 0.022006,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999353,
+        "dev_loss": 5.30859,
+        "dev_group_accuracy": 0.018182,
+        "dev_legal_prob_sum": 0.993323,
+        "lr": 0.002,
+        "wall_s": 11.46
+      },
+      {
+        "step": 3000,
+        "train_loss": 0.019158,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999337,
+        "dev_loss": 3.329676,
+        "dev_group_accuracy": 0.090909,
+        "dev_legal_prob_sum": 0.992581,
+        "lr": 0.002,
+        "wall_s": 16.96
+      },
+      {
+        "step": 5000,
+        "train_loss": 0.004407,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999879,
+        "dev_loss": 2.221208,
+        "dev_group_accuracy": 0.327273,
+        "dev_legal_prob_sum": 0.997004,
+        "lr": 0.002,
+        "wall_s": 28.04
+      },
+      {
+        "step": 8000,
+        "train_loss": 0.02804,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999444,
+        "dev_loss": 0.552507,
+        "dev_group_accuracy": 0.781818,
+        "dev_legal_prob_sum": 0.996721,
+        "lr": 0.002,
+        "wall_s": 44.77
+      },
+      {
+        "step": 12000,
+        "train_loss": 0.024325,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999358,
+        "dev_loss": 0.088535,
+        "dev_group_accuracy": 1.0,
+        "dev_legal_prob_sum": 0.998223,
+        "lr": 0.002,
+        "wall_s": 68.29
+      },
+      {
+        "step": 20000,
+        "train_loss": 0.046712,
+        "train_group_accuracy": 0.518072,
+        "train_legal_prob_sum": 0.996601,
+        "dev_loss": 1.829352,
+        "dev_group_accuracy": 0.472727,
+        "dev_legal_prob_sum": 0.996173,
+        "lr": 0.002,
+        "wall_s": 116.49
+      },
+      {
+        "step": 30000,
+        "train_loss": 0.027121,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.99928,
+        "dev_loss": 0.084182,
+        "dev_group_accuracy": 1.0,
+        "dev_legal_prob_sum": 0.998498,
+        "lr": 0.002,
+        "wall_s": 175.4
+      },
+      {
+        "step": 40000,
+        "train_loss": 0.029565,
+        "train_group_accuracy": 1.0,
+        "train_legal_prob_sum": 0.999476,
+        "dev_loss": 0.258909,
+        "dev_group_accuracy": 0.945455,
+        "dev_legal_prob_sum": 0.998252,
+        "lr": 0.002,
+        "wall_s": 234.73
+      }
+    ]
+  },
+  "metric_conventions": {
+    "softmax_vocab": "all 32 vocab entries, NO masking",
+    "top1": "argmax over all 32 entries; prediction outside 0..22 counts as wrong",
+    "legal_prob": "sum(p[0..22]) recorded separately",
+    "group_accuracy": "group-equal-weight: mean over unordered groups of mean direction accuracy (diagonal counted once)",
+    "ordered_accuracy": "mean over ordered problems"
+  },
+  "weights": {
+    "early": {
+      "step": 5000,
+      "file": "early_step5000.bin",
+      "manifest": "early_manifest.json",
+      "byte_length": 152960,
+      "num_tensors": 22,
+      "total_elements": 38240,
+      "weights_sha256": "8ec4e1129d85150c6705456c84b4bc76eb0b2943fdaece588e6f4e6167edca93",
+      "source_checkpoint_sha256": "6e3801b8d3f91edb674ff1184be56c8c128959d77f56ca0cb6be40aff158874a"
+    },
+    "late": {
+      "step": 30000,
+      "file": "late_step30000.bin",
+      "manifest": "late_manifest.json",
+      "byte_length": 152960,
+      "num_tensors": 22,
+      "total_elements": 38240,
+      "weights_sha256": "67b2897e70fade41f9e705c41bcc443e3b9347e3367ded4874cae81fd5ca89e4",
+      "source_checkpoint_sha256": "1158f6ed1cd8baaa219f110e875f5e00b99a70664c350701bd2d22b451c1800c"
+    }
+  },
+  "freeze": {
+    "manifest": "reports/clock_math/freeze_manifest.json",
+    "manifest_sha256": "506de31ebc87d9976d2d1a3f21e3106e3e5814e7c26844d4e538d95dbf432104",
+    "checkpoints": {
+      "early": {
+        "role": "early_memorized",
+        "step": 5000,
+        "path": "checkpoints/clock_math/1L_lr2e-3_wd1.0/step_05000.pt",
+        "sha256": "6e3801b8d3f91edb674ff1184be56c8c128959d77f56ca0cb6be40aff158874a",
+        "n_bytes": 161205
+      },
+      "late": {
+        "role": "late_generalized",
+        "step": 30000,
+        "path": "checkpoints/clock_math/1L_lr2e-3_wd1.0/step_30000.pt",
+        "sha256": "1158f6ed1cd8baaa219f110e875f5e00b99a70664c350701bd2d22b451c1800c",
+        "n_bytes": 161205
+      }
+    },
+    "data_files": {
+      "train": {
+        "file": "data/clock_math/train.jsonl",
+        "sha256": "5e59458762ce7f2c8199cad0224e63a0bc86c41dee8cdc54943ac141a2f317ae",
+        "n_groups": 166,
+        "n_ordered": 319
+      },
+      "dev": {
+        "file": "data/clock_math/dev.jsonl",
+        "sha256": "a037f45dac92999f7ff9a8bd7478e78b5c4aec35264b424360408a21934cd40a",
+        "n_groups": 55,
+        "n_ordered": 106
+      },
+      "locked_test": {
+        "file": "data/clock_math/locked_test.jsonl",
+        "sha256": "292f74b51c4c49d56c77cc513b20484d8092b22696dc3a5856c6e4a363594e52",
+        "n_groups": 55,
+        "n_ordered": 104,
+        "sealed_until_now": true
+      },
+      "split_audit": {
+        "unordered_group_intersections": {
+          "train_dev": 0,
+          "train_test": 0,
+          "dev_test": 0
+        },
+        "ordered_problem_intersections": {
+          "train_dev": 0,
+          "train_test": 0,
+          "dev_test": 0
+        },
+        "same_split_violations": 0,
+        "total_ordered_problems": 529
+      }
+    },
+    "locked_test_evaluated_once": true,
+    "policy": "Only the two registered snapshots below may be evaluated on locked_test, once. No checkpoint/snapshot switching or retraining after viewing locked_test results."
+  },
+  "split_summary": {
+    "train": {
+      "file": "data/clock_math/train.jsonl",
+      "sha256": "5e59458762ce7f2c8199cad0224e63a0bc86c41dee8cdc54943ac141a2f317ae",
+      "n_groups": 166,
+      "n_ordered": 319,
+      "early_step5000": {
+        "group_accuracy": 1.0,
+        "ordered_accuracy": 1.0,
+        "legal_prob_sum": 0.9998788833618164,
+        "n_correct_ordered": 319,
+        "n_ordered": 319,
+        "n_groups": 166
+      },
+      "late_step30000": {
+        "group_accuracy": 1.0,
+        "ordered_accuracy": 1.0,
+        "legal_prob_sum": 0.9992799162864685,
+        "n_correct_ordered": 319,
+        "n_ordered": 319,
+        "n_groups": 166
+      }
+    },
+    "dev": {
+      "file": "data/clock_math/dev.jsonl",
+      "sha256": "a037f45dac92999f7ff9a8bd7478e78b5c4aec35264b424360408a21934cd40a",
+      "n_groups": 55,
+      "n_ordered": 106,
+      "early_step5000": {
+        "group_accuracy": 0.32727272727272727,
+        "ordered_accuracy": 0.3396226465702057,
+        "legal_prob_sum": 0.9970043897628784,
+        "n_correct_ordered": 36,
+        "n_ordered": 106,
+        "n_groups": 55
+      },
+      "late_step30000": {
+        "group_accuracy": 1.0,
+        "ordered_accuracy": 1.0,
+        "legal_prob_sum": 0.998498260974884,
+        "n_correct_ordered": 106,
+        "n_ordered": 106,
+        "n_groups": 55
+      }
+    },
+    "locked_test": {
+      "file": "data/clock_math/locked_test.jsonl",
+      "sha256": "292f74b51c4c49d56c77cc513b20484d8092b22696dc3a5856c6e4a363594e52",
+      "n_groups": 55,
+      "n_ordered": 104,
+      "early_step5000": {
+        "group_accuracy": 0.12727272727272726,
+        "ordered_accuracy": 0.125,
+        "legal_prob_sum": 0.9969427585601807,
+        "n_ordered_correct": 13,
+        "n_ordered": 104
+      },
+      "late_step30000": {
+        "group_accuracy": 1.0,
+        "ordered_accuracy": 1.0,
+        "legal_prob_sum": 0.9982020258903503,
+        "n_ordered_correct": 104,
+        "n_ordered": 104
+      },
+      "early_vs_late": {
+        "group_accuracy_gap_pp": 87.2727,
+        "ordered_accuracy_gap_pp": 87.5,
+        "legal_prob_sum_gap": 0.001259
+      },
+      "a_tier_final_verdict": "PASS",
+      "report": "reports/clock_math/locked_test_report.json",
+      "note": "Sealed test set; rows are NEVER part of dev/train selection pools."
+    }
+  },
+  "selection_pools": {
+    "policy": "All selection pools below come ONLY from dev.jsonl / train.jsonl. No locked_test problems are included; dev and locked_test are disjoint by swap-equivalence group.",
+    "source_manifest": "reports/clock_math/freeze_manifest.json",
+    "dev_swap_wrong_to_right_groups": {
+      "criterion": "unordered dev group with >=1 ordered direction wrong at step5000 and right at step30000",
+      "n_groups": 37,
+      "threshold_min_groups": 12,
+      "passes_threshold": true,
+      "groups": [
+        {
+          "group": [
+            0,
+            2
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                0,
+                2,
+                23
+              ],
+              "direction": "ab",
+              "target": 2,
+              "early_pred": 13,
+              "late_pred": 2,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                2,
+                0,
+                23
+              ],
+              "direction": "ba",
+              "target": 2,
+              "early_pred": 13,
+              "late_pred": 2,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            0,
+            11
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                0,
+                11,
+                23
+              ],
+              "direction": "ab",
+              "target": 11,
+              "early_pred": 22,
+              "late_pred": 11,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                11,
+                0,
+                23
+              ],
+              "direction": "ba",
+              "target": 11,
+              "early_pred": 22,
+              "late_pred": 11,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            0,
+            20
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                0,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 20,
+              "early_pred": 8,
+              "late_pred": 20,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                20,
+                0,
+                23
+              ],
+              "direction": "ba",
+              "target": 20,
+              "early_pred": 8,
+              "late_pred": 20,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            8
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                1,
+                8,
+                23
+              ],
+              "direction": "ab",
+              "target": 9,
+              "early_pred": 19,
+              "late_pred": 9,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                8,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 9,
+              "early_pred": 19,
+              "late_pred": 9,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            11
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                1,
+                11,
+                23
+              ],
+              "direction": "ab",
+              "target": 12,
+              "early_pred": 22,
+              "late_pred": 12,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                11,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 12,
+              "early_pred": 22,
+              "late_pred": 12,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            14
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                1,
+                14,
+                23
+              ],
+              "direction": "ab",
+              "target": 15,
+              "early_pred": 6,
+              "late_pred": 15,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                14,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 15,
+              "early_pred": 6,
+              "late_pred": 15,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            20
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                1,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 21,
+              "early_pred": 0,
+              "late_pred": 21,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                20,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 21,
+              "early_pred": 0,
+              "late_pred": 21,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            2,
+            2
+          ],
+          "n_wrong_to_right_directions": 1,
+          "n_ordered_directions": 1,
+          "directions": [
+            {
+              "tokens": [
+                2,
+                2,
+                23
+              ],
+              "direction": "diag",
+              "target": 4,
+              "early_pred": 13,
+              "late_pred": 4,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            2,
+            14
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                2,
+                14,
+                23
+              ],
+              "direction": "ab",
+              "target": 16,
+              "early_pred": 5,
+              "late_pred": 16,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                14,
+                2,
+                23
+              ],
+              "direction": "ba",
+              "target": 16,
+              "early_pred": 5,
+              "late_pred": 16,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            3,
+            3
+          ],
+          "n_wrong_to_right_directions": 1,
+          "n_ordered_directions": 1,
+          "directions": [
+            {
+              "tokens": [
+                3,
+                3,
+                23
+              ],
+              "direction": "diag",
+              "target": 6,
+              "early_pred": 15,
+              "late_pred": 6,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            3,
+            19
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                3,
+                19,
+                23
+              ],
+              "direction": "ab",
+              "target": 22,
+              "early_pred": 8,
+              "late_pred": 22,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                19,
+                3,
+                23
+              ],
+              "direction": "ba",
+              "target": 22,
+              "early_pred": 8,
+              "late_pred": 22,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            4
+          ],
+          "n_wrong_to_right_directions": 1,
+          "n_ordered_directions": 1,
+          "directions": [
+            {
+              "tokens": [
+                4,
+                4,
+                23
+              ],
+              "direction": "diag",
+              "target": 8,
+              "early_pred": 22,
+              "late_pred": 8,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            14
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                4,
+                14,
+                23
+              ],
+              "direction": "ab",
+              "target": 18,
+              "early_pred": 21,
+              "late_pred": 18,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                14,
+                4,
+                23
+              ],
+              "direction": "ba",
+              "target": 18,
+              "early_pred": 21,
+              "late_pred": 18,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            16
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                4,
+                16,
+                23
+              ],
+              "direction": "ab",
+              "target": 20,
+              "early_pred": 17,
+              "late_pred": 20,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                16,
+                4,
+                23
+              ],
+              "direction": "ba",
+              "target": 20,
+              "early_pred": 17,
+              "late_pred": 20,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            19
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                4,
+                19,
+                23
+              ],
+              "direction": "ab",
+              "target": 0,
+              "early_pred": 3,
+              "late_pred": 0,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                19,
+                4,
+                23
+              ],
+              "direction": "ba",
+              "target": 0,
+              "early_pred": 3,
+              "late_pred": 0,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            20
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                4,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 1,
+              "early_pred": 11,
+              "late_pred": 1,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                20,
+                4,
+                23
+              ],
+              "direction": "ba",
+              "target": 1,
+              "early_pred": 11,
+              "late_pred": 1,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            5,
+            7
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                5,
+                7,
+                23
+              ],
+              "direction": "ab",
+              "target": 12,
+              "early_pred": 10,
+              "late_pred": 12,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                7,
+                5,
+                23
+              ],
+              "direction": "ba",
+              "target": 12,
+              "early_pred": 10,
+              "late_pred": 12,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            5,
+            8
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                5,
+                8,
+                23
+              ],
+              "direction": "ab",
+              "target": 13,
+              "early_pred": 4,
+              "late_pred": 13,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                8,
+                5,
+                23
+              ],
+              "direction": "ba",
+              "target": 13,
+              "early_pred": 4,
+              "late_pred": 13,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            5,
+            20
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                5,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 2,
+              "early_pred": 11,
+              "late_pred": 2,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                20,
+                5,
+                23
+              ],
+              "direction": "ba",
+              "target": 2,
+              "early_pred": 11,
+              "late_pred": 2,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            5,
+            21
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                5,
+                21,
+                23
+              ],
+              "direction": "ab",
+              "target": 3,
+              "early_pred": 10,
+              "late_pred": 3,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                21,
+                5,
+                23
+              ],
+              "direction": "ba",
+              "target": 3,
+              "early_pred": 10,
+              "late_pred": 3,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            6,
+            9
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                6,
+                9,
+                23
+              ],
+              "direction": "ab",
+              "target": 15,
+              "early_pred": 1,
+              "late_pred": 15,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                9,
+                6,
+                23
+              ],
+              "direction": "ba",
+              "target": 15,
+              "early_pred": 1,
+              "late_pred": 15,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            6,
+            18
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                6,
+                18,
+                23
+              ],
+              "direction": "ab",
+              "target": 1,
+              "early_pred": 0,
+              "late_pred": 1,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                18,
+                6,
+                23
+              ],
+              "direction": "ba",
+              "target": 1,
+              "early_pred": 0,
+              "late_pred": 1,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            6,
+            22
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                6,
+                22,
+                23
+              ],
+              "direction": "ab",
+              "target": 5,
+              "early_pred": 4,
+              "late_pred": 5,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                22,
+                6,
+                23
+              ],
+              "direction": "ba",
+              "target": 5,
+              "early_pred": 4,
+              "late_pred": 5,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            7,
+            10
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                7,
+                10,
+                23
+              ],
+              "direction": "ab",
+              "target": 17,
+              "early_pred": 3,
+              "late_pred": 17,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                10,
+                7,
+                23
+              ],
+              "direction": "ba",
+              "target": 17,
+              "early_pred": 3,
+              "late_pred": 17,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            7,
+            20
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                7,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 4,
+              "early_pred": 18,
+              "late_pred": 4,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                20,
+                7,
+                23
+              ],
+              "direction": "ba",
+              "target": 4,
+              "early_pred": 18,
+              "late_pred": 4,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            8,
+            15
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                8,
+                15,
+                23
+              ],
+              "direction": "ab",
+              "target": 0,
+              "early_pred": 9,
+              "late_pred": 0,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                15,
+                8,
+                23
+              ],
+              "direction": "ba",
+              "target": 0,
+              "early_pred": 9,
+              "late_pred": 0,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            8,
+            18
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                8,
+                18,
+                23
+              ],
+              "direction": "ab",
+              "target": 3,
+              "early_pred": 12,
+              "late_pred": 3,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                18,
+                8,
+                23
+              ],
+              "direction": "ba",
+              "target": 3,
+              "early_pred": 12,
+              "late_pred": 3,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            10,
+            17
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                10,
+                17,
+                23
+              ],
+              "direction": "ab",
+              "target": 4,
+              "early_pred": 18,
+              "late_pred": 4,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                17,
+                10,
+                23
+              ],
+              "direction": "ba",
+              "target": 4,
+              "early_pred": 18,
+              "late_pred": 4,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            10,
+            19
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                10,
+                19,
+                23
+              ],
+              "direction": "ab",
+              "target": 6,
+              "early_pred": 15,
+              "late_pred": 6,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                19,
+                10,
+                23
+              ],
+              "direction": "ba",
+              "target": 6,
+              "early_pred": 15,
+              "late_pred": 6,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            12,
+            13
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                12,
+                13,
+                23
+              ],
+              "direction": "ab",
+              "target": 2,
+              "early_pred": 18,
+              "late_pred": 2,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                13,
+                12,
+                23
+              ],
+              "direction": "ba",
+              "target": 2,
+              "early_pred": 18,
+              "late_pred": 2,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            12,
+            16
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                12,
+                16,
+                23
+              ],
+              "direction": "ab",
+              "target": 5,
+              "early_pred": 21,
+              "late_pred": 5,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                16,
+                12,
+                23
+              ],
+              "direction": "ba",
+              "target": 5,
+              "early_pred": 21,
+              "late_pred": 5,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            12,
+            18
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                12,
+                18,
+                23
+              ],
+              "direction": "ab",
+              "target": 7,
+              "early_pred": 21,
+              "late_pred": 7,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                18,
+                12,
+                23
+              ],
+              "direction": "ba",
+              "target": 7,
+              "early_pred": 21,
+              "late_pred": 7,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            13,
+            15
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                13,
+                15,
+                23
+              ],
+              "direction": "ab",
+              "target": 5,
+              "early_pred": 14,
+              "late_pred": 5,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                15,
+                13,
+                23
+              ],
+              "direction": "ba",
+              "target": 5,
+              "early_pred": 14,
+              "late_pred": 5,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            13,
+            19
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                13,
+                19,
+                23
+              ],
+              "direction": "ab",
+              "target": 9,
+              "early_pred": 18,
+              "late_pred": 9,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                19,
+                13,
+                23
+              ],
+              "direction": "ba",
+              "target": 9,
+              "early_pred": 18,
+              "late_pred": 9,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            14,
+            18
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                14,
+                18,
+                23
+              ],
+              "direction": "ab",
+              "target": 9,
+              "early_pred": 12,
+              "late_pred": 9,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                18,
+                14,
+                23
+              ],
+              "direction": "ba",
+              "target": 9,
+              "early_pred": 12,
+              "late_pred": 9,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            16,
+            17
+          ],
+          "n_wrong_to_right_directions": 2,
+          "n_ordered_directions": 2,
+          "directions": [
+            {
+              "tokens": [
+                16,
+                17,
+                23
+              ],
+              "direction": "ab",
+              "target": 10,
+              "early_pred": 19,
+              "late_pred": 10,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            },
+            {
+              "tokens": [
+                17,
+                16,
+                23
+              ],
+              "direction": "ba",
+              "target": 10,
+              "early_pred": 19,
+              "late_pred": 10,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        },
+        {
+          "group": [
+            20,
+            20
+          ],
+          "n_wrong_to_right_directions": 1,
+          "n_ordered_directions": 1,
+          "directions": [
+            {
+              "tokens": [
+                20,
+                20,
+                23
+              ],
+              "direction": "diag",
+              "target": 17,
+              "early_pred": 3,
+              "late_pred": 17,
+              "early_correct": false,
+              "late_correct": true,
+              "wrong_to_right_same_direction": true
+            }
+          ]
+        }
+      ]
+    },
+    "dev_both_versions_correct_groups": {
+      "criterion": "dev unordered groups whose every ordered direction is correct at both step5000 and step30000 (unseen during training)",
+      "n_groups": 18,
+      "groups": [
+        {
+          "group": [
+            0,
+            3
+          ],
+          "directions": [
+            {
+              "tokens": [
+                0,
+                3,
+                23
+              ],
+              "direction": "ab",
+              "target": 3,
+              "early_pred": 3,
+              "late_pred": 3,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                3,
+                0,
+                23
+              ],
+              "direction": "ba",
+              "target": 3,
+              "early_pred": 3,
+              "late_pred": 3,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            0,
+            17
+          ],
+          "directions": [
+            {
+              "tokens": [
+                0,
+                17,
+                23
+              ],
+              "direction": "ab",
+              "target": 17,
+              "early_pred": 17,
+              "late_pred": 17,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                17,
+                0,
+                23
+              ],
+              "direction": "ba",
+              "target": 17,
+              "early_pred": 17,
+              "late_pred": 17,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            0,
+            18
+          ],
+          "directions": [
+            {
+              "tokens": [
+                0,
+                18,
+                23
+              ],
+              "direction": "ab",
+              "target": 18,
+              "early_pred": 18,
+              "late_pred": 18,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                18,
+                0,
+                23
+              ],
+              "direction": "ba",
+              "target": 18,
+              "early_pred": 18,
+              "late_pred": 18,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            10
+          ],
+          "directions": [
+            {
+              "tokens": [
+                1,
+                10,
+                23
+              ],
+              "direction": "ab",
+              "target": 11,
+              "early_pred": 11,
+              "late_pred": 11,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                10,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 11,
+              "early_pred": 11,
+              "late_pred": 11,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            13
+          ],
+          "directions": [
+            {
+              "tokens": [
+                1,
+                13,
+                23
+              ],
+              "direction": "ab",
+              "target": 14,
+              "early_pred": 14,
+              "late_pred": 14,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                13,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 14,
+              "early_pred": 14,
+              "late_pred": 14,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            1,
+            15
+          ],
+          "directions": [
+            {
+              "tokens": [
+                1,
+                15,
+                23
+              ],
+              "direction": "ab",
+              "target": 16,
+              "early_pred": 16,
+              "late_pred": 16,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                15,
+                1,
+                23
+              ],
+              "direction": "ba",
+              "target": 16,
+              "early_pred": 16,
+              "late_pred": 16,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            3,
+            8
+          ],
+          "directions": [
+            {
+              "tokens": [
+                3,
+                8,
+                23
+              ],
+              "direction": "ab",
+              "target": 11,
+              "early_pred": 11,
+              "late_pred": 11,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                8,
+                3,
+                23
+              ],
+              "direction": "ba",
+              "target": 11,
+              "early_pred": 11,
+              "late_pred": 11,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            3,
+            17
+          ],
+          "directions": [
+            {
+              "tokens": [
+                3,
+                17,
+                23
+              ],
+              "direction": "ab",
+              "target": 20,
+              "early_pred": 20,
+              "late_pred": 20,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                17,
+                3,
+                23
+              ],
+              "direction": "ba",
+              "target": 20,
+              "early_pred": 20,
+              "late_pred": 20,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            6
+          ],
+          "directions": [
+            {
+              "tokens": [
+                4,
+                6,
+                23
+              ],
+              "direction": "ab",
+              "target": 10,
+              "early_pred": 10,
+              "late_pred": 10,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                6,
+                4,
+                23
+              ],
+              "direction": "ba",
+              "target": 10,
+              "early_pred": 10,
+              "late_pred": 10,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            4,
+            7
+          ],
+          "directions": [
+            {
+              "tokens": [
+                4,
+                7,
+                23
+              ],
+              "direction": "ab",
+              "target": 11,
+              "early_pred": 11,
+              "late_pred": 11,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                7,
+                4,
+                23
+              ],
+              "direction": "ba",
+              "target": 11,
+              "early_pred": 11,
+              "late_pred": 11,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            9,
+            12
+          ],
+          "directions": [
+            {
+              "tokens": [
+                9,
+                12,
+                23
+              ],
+              "direction": "ab",
+              "target": 21,
+              "early_pred": 21,
+              "late_pred": 21,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                12,
+                9,
+                23
+              ],
+              "direction": "ba",
+              "target": 21,
+              "early_pred": 21,
+              "late_pred": 21,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            13,
+            14
+          ],
+          "directions": [
+            {
+              "tokens": [
+                13,
+                14,
+                23
+              ],
+              "direction": "ab",
+              "target": 4,
+              "early_pred": 4,
+              "late_pred": 4,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                14,
+                13,
+                23
+              ],
+              "direction": "ba",
+              "target": 4,
+              "early_pred": 4,
+              "late_pred": 4,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            13,
+            20
+          ],
+          "directions": [
+            {
+              "tokens": [
+                13,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 10,
+              "early_pred": 10,
+              "late_pred": 10,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                20,
+                13,
+                23
+              ],
+              "direction": "ba",
+              "target": 10,
+              "early_pred": 10,
+              "late_pred": 10,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            13,
+            22
+          ],
+          "directions": [
+            {
+              "tokens": [
+                13,
+                22,
+                23
+              ],
+              "direction": "ab",
+              "target": 12,
+              "early_pred": 12,
+              "late_pred": 12,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                22,
+                13,
+                23
+              ],
+              "direction": "ba",
+              "target": 12,
+              "early_pred": 12,
+              "late_pred": 12,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            18,
+            20
+          ],
+          "directions": [
+            {
+              "tokens": [
+                18,
+                20,
+                23
+              ],
+              "direction": "ab",
+              "target": 15,
+              "early_pred": 15,
+              "late_pred": 15,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                20,
+                18,
+                23
+              ],
+              "direction": "ba",
+              "target": 15,
+              "early_pred": 15,
+              "late_pred": 15,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            19,
+            21
+          ],
+          "directions": [
+            {
+              "tokens": [
+                19,
+                21,
+                23
+              ],
+              "direction": "ab",
+              "target": 17,
+              "early_pred": 17,
+              "late_pred": 17,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                21,
+                19,
+                23
+              ],
+              "direction": "ba",
+              "target": 17,
+              "early_pred": 17,
+              "late_pred": 17,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            20,
+            22
+          ],
+          "directions": [
+            {
+              "tokens": [
+                20,
+                22,
+                23
+              ],
+              "direction": "ab",
+              "target": 19,
+              "early_pred": 19,
+              "late_pred": 19,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                22,
+                20,
+                23
+              ],
+              "direction": "ba",
+              "target": 19,
+              "early_pred": 19,
+              "late_pred": 19,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        },
+        {
+          "group": [
+            21,
+            22
+          ],
+          "directions": [
+            {
+              "tokens": [
+                21,
+                22,
+                23
+              ],
+              "direction": "ab",
+              "target": 20,
+              "early_pred": 20,
+              "late_pred": 20,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            },
+            {
+              "tokens": [
+                22,
+                21,
+                23
+              ],
+              "direction": "ba",
+              "target": 20,
+              "early_pred": 20,
+              "late_pred": 20,
+              "early_correct": true,
+              "late_correct": true,
+              "wrong_to_right_same_direction": false
+            }
+          ]
+        }
+      ]
+    },
+    "dev_both_versions_correct_ordered_problems": {
+      "criterion": "ordered dev problems correct at both step5000 and step30000 (unseen during training)",
+      "n_ordered": 36,
+      "problems": [
+        {
+          "tokens": [
+            0,
+            3,
+            23
+          ],
+          "group": [
+            0,
+            3
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            3,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            3
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            0,
+            17,
+            23
+          ],
+          "group": [
+            0,
+            17
+          ],
+          "direction": "ab",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            17,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            17
+          ],
+          "direction": "ba",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            0,
+            18,
+            23
+          ],
+          "group": [
+            0,
+            18
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            18,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            18
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            1,
+            10,
+            23
+          ],
+          "group": [
+            1,
+            10
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            10,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            10
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            1,
+            13,
+            23
+          ],
+          "group": [
+            1,
+            13
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            13,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            13
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            1,
+            15,
+            23
+          ],
+          "group": [
+            1,
+            15
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            15,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            15
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            3,
+            8,
+            23
+          ],
+          "group": [
+            3,
+            8
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            8,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            8
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            3,
+            17,
+            23
+          ],
+          "group": [
+            3,
+            17
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            17,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            17
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            4,
+            6,
+            23
+          ],
+          "group": [
+            4,
+            6
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            6,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            6
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            4,
+            7,
+            23
+          ],
+          "group": [
+            4,
+            7
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            7,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            7
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            9,
+            12,
+            23
+          ],
+          "group": [
+            9,
+            12
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            12,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            12
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            13,
+            14,
+            23
+          ],
+          "group": [
+            13,
+            14
+          ],
+          "direction": "ab",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            14,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            14
+          ],
+          "direction": "ba",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            13,
+            20,
+            23
+          ],
+          "group": [
+            13,
+            20
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            20,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            20
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            13,
+            22,
+            23
+          ],
+          "group": [
+            13,
+            22
+          ],
+          "direction": "ab",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            22,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            22
+          ],
+          "direction": "ba",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            18,
+            20,
+            23
+          ],
+          "group": [
+            18,
+            20
+          ],
+          "direction": "ab",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            20,
+            18,
+            23
+          ],
+          "group": [
+            18,
+            20
+          ],
+          "direction": "ba",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            19,
+            21,
+            23
+          ],
+          "group": [
+            19,
+            21
+          ],
+          "direction": "ab",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            21,
+            19,
+            23
+          ],
+          "group": [
+            19,
+            21
+          ],
+          "direction": "ba",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            20,
+            22,
+            23
+          ],
+          "group": [
+            20,
+            22
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            22,
+            20,
+            23
+          ],
+          "group": [
+            20,
+            22
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            21,
+            22,
+            23
+          ],
+          "group": [
+            21,
+            22
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            22,
+            21,
+            23
+          ],
+          "group": [
+            21,
+            22
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        }
+      ]
+    },
+    "train_both_versions_correct_practice_problems": {
+      "criterion": "ordered train problems correct at both step5000 and step30000",
+      "n_ordered": 319,
+      "threshold_min_problems": 2,
+      "passes_threshold": true,
+      "problems": [
+        {
+          "tokens": [
+            5,
+            19,
+            23
+          ],
+          "group": [
+            5,
+            19
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            19,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            19
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            3,
+            12,
+            23
+          ],
+          "group": [
+            3,
+            12
+          ],
+          "direction": "ab",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            12,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            12
+          ],
+          "direction": "ba",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            2,
+            12,
+            23
+          ],
+          "group": [
+            2,
+            12
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            12,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            12
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            0,
+            21,
+            23
+          ],
+          "group": [
+            0,
+            21
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            21,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            21
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            15,
+            17,
+            23
+          ],
+          "group": [
+            15,
+            17
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            17,
+            15,
+            23
+          ],
+          "group": [
+            15,
+            17
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            11,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            11
+          ],
+          "direction": "diag",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            10,
+            18,
+            23
+          ],
+          "group": [
+            10,
+            18
+          ],
+          "direction": "ab",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            18,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            18
+          ],
+          "direction": "ba",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            11,
+            14,
+            23
+          ],
+          "group": [
+            11,
+            14
+          ],
+          "direction": "ab",
+          "target": 2,
+          "early_pred": 2,
+          "late_pred": 2
+        },
+        {
+          "tokens": [
+            14,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            14
+          ],
+          "direction": "ba",
+          "target": 2,
+          "early_pred": 2,
+          "late_pred": 2
+        },
+        {
+          "tokens": [
+            10,
+            20,
+            23
+          ],
+          "group": [
+            10,
+            20
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            20,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            20
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            20,
+            21,
+            23
+          ],
+          "group": [
+            20,
+            21
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            21,
+            20,
+            23
+          ],
+          "group": [
+            20,
+            21
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            17,
+            20,
+            23
+          ],
+          "group": [
+            17,
+            20
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            20,
+            17,
+            23
+          ],
+          "group": [
+            17,
+            20
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            12,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            12
+          ],
+          "direction": "diag",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            12,
+            14,
+            23
+          ],
+          "group": [
+            12,
+            14
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            14,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            14
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            0,
+            9,
+            23
+          ],
+          "group": [
+            0,
+            9
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            9,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            9
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            12,
+            15,
+            23
+          ],
+          "group": [
+            12,
+            15
+          ],
+          "direction": "ab",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            15,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            15
+          ],
+          "direction": "ba",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            19,
+            20,
+            23
+          ],
+          "group": [
+            19,
+            20
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            20,
+            19,
+            23
+          ],
+          "group": [
+            19,
+            20
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            6,
+            15,
+            23
+          ],
+          "group": [
+            6,
+            15
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            15,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            15
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            6,
+            14,
+            23
+          ],
+          "group": [
+            6,
+            14
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            14,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            14
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            8,
+            19,
+            23
+          ],
+          "group": [
+            8,
+            19
+          ],
+          "direction": "ab",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            19,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            19
+          ],
+          "direction": "ba",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            0,
+            4,
+            23
+          ],
+          "group": [
+            0,
+            4
+          ],
+          "direction": "ab",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            4,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            4
+          ],
+          "direction": "ba",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            9,
+            11,
+            23
+          ],
+          "group": [
+            9,
+            11
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            11,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            11
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            0,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            0
+          ],
+          "direction": "diag",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            4,
+            17,
+            23
+          ],
+          "group": [
+            4,
+            17
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            17,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            17
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            4,
+            22,
+            23
+          ],
+          "group": [
+            4,
+            22
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            22,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            22
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            21,
+            21,
+            23
+          ],
+          "group": [
+            21,
+            21
+          ],
+          "direction": "diag",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            2,
+            6,
+            23
+          ],
+          "group": [
+            2,
+            6
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            6,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            6
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            6,
+            8,
+            23
+          ],
+          "group": [
+            6,
+            8
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            8,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            8
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            1,
+            9,
+            23
+          ],
+          "group": [
+            1,
+            9
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            9,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            9
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            2,
+            15,
+            23
+          ],
+          "group": [
+            2,
+            15
+          ],
+          "direction": "ab",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            15,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            15
+          ],
+          "direction": "ba",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            8,
+            12,
+            23
+          ],
+          "group": [
+            8,
+            12
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            12,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            12
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            1,
+            12,
+            23
+          ],
+          "group": [
+            1,
+            12
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            12,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            12
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            2,
+            11,
+            23
+          ],
+          "group": [
+            2,
+            11
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            11,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            11
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            8,
+            10,
+            23
+          ],
+          "group": [
+            8,
+            10
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            10,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            10
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            14,
+            21,
+            23
+          ],
+          "group": [
+            14,
+            21
+          ],
+          "direction": "ab",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            21,
+            14,
+            23
+          ],
+          "group": [
+            14,
+            21
+          ],
+          "direction": "ba",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            7,
+            9,
+            23
+          ],
+          "group": [
+            7,
+            9
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            9,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            9
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            0,
+            13,
+            23
+          ],
+          "group": [
+            0,
+            13
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            13,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            13
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            4,
+            13,
+            23
+          ],
+          "group": [
+            4,
+            13
+          ],
+          "direction": "ab",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            13,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            13
+          ],
+          "direction": "ba",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            1,
+            21,
+            23
+          ],
+          "group": [
+            1,
+            21
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            21,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            21
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            4,
+            8,
+            23
+          ],
+          "group": [
+            4,
+            8
+          ],
+          "direction": "ab",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            8,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            8
+          ],
+          "direction": "ba",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            3,
+            7,
+            23
+          ],
+          "group": [
+            3,
+            7
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            7,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            7
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            2,
+            8,
+            23
+          ],
+          "group": [
+            2,
+            8
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            8,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            8
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            8,
+            16,
+            23
+          ],
+          "group": [
+            8,
+            16
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            16,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            16
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            13,
+            16,
+            23
+          ],
+          "group": [
+            13,
+            16
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            16,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            16
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            6,
+            13,
+            23
+          ],
+          "group": [
+            6,
+            13
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            13,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            13
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            11,
+            22,
+            23
+          ],
+          "group": [
+            11,
+            22
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            22,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            22
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            13,
+            17,
+            23
+          ],
+          "group": [
+            13,
+            17
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            17,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            17
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            14,
+            22,
+            23
+          ],
+          "group": [
+            14,
+            22
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            22,
+            14,
+            23
+          ],
+          "group": [
+            14,
+            22
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            5,
+            15,
+            23
+          ],
+          "group": [
+            5,
+            15
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            15,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            15
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            15,
+            19,
+            23
+          ],
+          "group": [
+            15,
+            19
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            19,
+            15,
+            23
+          ],
+          "group": [
+            15,
+            19
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            1,
+            2,
+            23
+          ],
+          "group": [
+            1,
+            2
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            2,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            2
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            2,
+            22,
+            23
+          ],
+          "group": [
+            2,
+            22
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            22,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            22
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            7,
+            15,
+            23
+          ],
+          "group": [
+            7,
+            15
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            15,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            15
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            3,
+            20,
+            23
+          ],
+          "group": [
+            3,
+            20
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            20,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            20
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            19,
+            19,
+            23
+          ],
+          "group": [
+            19,
+            19
+          ],
+          "direction": "diag",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            3,
+            5,
+            23
+          ],
+          "group": [
+            3,
+            5
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            5,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            5
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            2,
+            5,
+            23
+          ],
+          "group": [
+            2,
+            5
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            5,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            5
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            3,
+            22,
+            23
+          ],
+          "group": [
+            3,
+            22
+          ],
+          "direction": "ab",
+          "target": 2,
+          "early_pred": 2,
+          "late_pred": 2
+        },
+        {
+          "tokens": [
+            22,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            22
+          ],
+          "direction": "ba",
+          "target": 2,
+          "early_pred": 2,
+          "late_pred": 2
+        },
+        {
+          "tokens": [
+            3,
+            21,
+            23
+          ],
+          "group": [
+            3,
+            21
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            21,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            21
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            2,
+            21,
+            23
+          ],
+          "group": [
+            2,
+            21
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            21,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            21
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            2,
+            19,
+            23
+          ],
+          "group": [
+            2,
+            19
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            19,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            19
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            2,
+            4,
+            23
+          ],
+          "group": [
+            2,
+            4
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            4,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            4
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            0,
+            16,
+            23
+          ],
+          "group": [
+            0,
+            16
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            16,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            16
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            3,
+            15,
+            23
+          ],
+          "group": [
+            3,
+            15
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            15,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            15
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            8,
+            14,
+            23
+          ],
+          "group": [
+            8,
+            14
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            14,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            14
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            0,
+            14,
+            23
+          ],
+          "group": [
+            0,
+            14
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            14,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            14
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            1,
+            22,
+            23
+          ],
+          "group": [
+            1,
+            22
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            22,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            22
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            2,
+            9,
+            23
+          ],
+          "group": [
+            2,
+            9
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            9,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            9
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            6,
+            16,
+            23
+          ],
+          "group": [
+            6,
+            16
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            16,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            16
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            9,
+            10,
+            23
+          ],
+          "group": [
+            9,
+            10
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            10,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            10
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            2,
+            16,
+            23
+          ],
+          "group": [
+            2,
+            16
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            16,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            16
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            10,
+            13,
+            23
+          ],
+          "group": [
+            10,
+            13
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            13,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            13
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            0,
+            7,
+            23
+          ],
+          "group": [
+            0,
+            7
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            7,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            7
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            22,
+            22,
+            23
+          ],
+          "group": [
+            22,
+            22
+          ],
+          "direction": "diag",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            3,
+            6,
+            23
+          ],
+          "group": [
+            3,
+            6
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            6,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            6
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            4,
+            18,
+            23
+          ],
+          "group": [
+            4,
+            18
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            18,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            18
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            5,
+            9,
+            23
+          ],
+          "group": [
+            5,
+            9
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            9,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            9
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            14,
+            20,
+            23
+          ],
+          "group": [
+            14,
+            20
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            20,
+            14,
+            23
+          ],
+          "group": [
+            14,
+            20
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            10,
+            14,
+            23
+          ],
+          "group": [
+            10,
+            14
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            14,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            14
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            9,
+            21,
+            23
+          ],
+          "group": [
+            9,
+            21
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            21,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            21
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            12,
+            17,
+            23
+          ],
+          "group": [
+            12,
+            17
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            17,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            17
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            6,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            6
+          ],
+          "direction": "diag",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            9,
+            15,
+            23
+          ],
+          "group": [
+            9,
+            15
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            15,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            15
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            10,
+            16,
+            23
+          ],
+          "group": [
+            10,
+            16
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            16,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            16
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            13,
+            18,
+            23
+          ],
+          "group": [
+            13,
+            18
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            18,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            18
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            0,
+            6,
+            23
+          ],
+          "group": [
+            0,
+            6
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            6,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            6
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            2,
+            17,
+            23
+          ],
+          "group": [
+            2,
+            17
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            17,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            17
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            15,
+            18,
+            23
+          ],
+          "group": [
+            15,
+            18
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            18,
+            15,
+            23
+          ],
+          "group": [
+            15,
+            18
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            3,
+            16,
+            23
+          ],
+          "group": [
+            3,
+            16
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            16,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            16
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            11,
+            12,
+            23
+          ],
+          "group": [
+            11,
+            12
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            12,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            12
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            12,
+            19,
+            23
+          ],
+          "group": [
+            12,
+            19
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            19,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            19
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            2,
+            18,
+            23
+          ],
+          "group": [
+            2,
+            18
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            18,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            18
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            5,
+            6,
+            23
+          ],
+          "group": [
+            5,
+            6
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            6,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            6
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            1,
+            5,
+            23
+          ],
+          "group": [
+            1,
+            5
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            5,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            5
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            12,
+            22,
+            23
+          ],
+          "group": [
+            12,
+            22
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            22,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            22
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            14,
+            15,
+            23
+          ],
+          "group": [
+            14,
+            15
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            15,
+            14,
+            23
+          ],
+          "group": [
+            14,
+            15
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            13,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            13
+          ],
+          "direction": "diag",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            1,
+            19,
+            23
+          ],
+          "group": [
+            1,
+            19
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            19,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            19
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            5,
+            13,
+            23
+          ],
+          "group": [
+            5,
+            13
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            13,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            13
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            15,
+            16,
+            23
+          ],
+          "group": [
+            15,
+            16
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            16,
+            15,
+            23
+          ],
+          "group": [
+            15,
+            16
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            14,
+            19,
+            23
+          ],
+          "group": [
+            14,
+            19
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            19,
+            14,
+            23
+          ],
+          "group": [
+            14,
+            19
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            8,
+            13,
+            23
+          ],
+          "group": [
+            8,
+            13
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            13,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            13
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            7,
+            13,
+            23
+          ],
+          "group": [
+            7,
+            13
+          ],
+          "direction": "ab",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            13,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            13
+          ],
+          "direction": "ba",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            12,
+            21,
+            23
+          ],
+          "group": [
+            12,
+            21
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            21,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            21
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            7,
+            14,
+            23
+          ],
+          "group": [
+            7,
+            14
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            14,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            14
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            4,
+            12,
+            23
+          ],
+          "group": [
+            4,
+            12
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            12,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            12
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            3,
+            10,
+            23
+          ],
+          "group": [
+            3,
+            10
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            10,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            10
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            1,
+            16,
+            23
+          ],
+          "group": [
+            1,
+            16
+          ],
+          "direction": "ab",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            16,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            16
+          ],
+          "direction": "ba",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            8,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            8
+          ],
+          "direction": "diag",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            11,
+            17,
+            23
+          ],
+          "group": [
+            11,
+            17
+          ],
+          "direction": "ab",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            17,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            17
+          ],
+          "direction": "ba",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            5,
+            10,
+            23
+          ],
+          "group": [
+            5,
+            10
+          ],
+          "direction": "ab",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            10,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            10
+          ],
+          "direction": "ba",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            13,
+            21,
+            23
+          ],
+          "group": [
+            13,
+            21
+          ],
+          "direction": "ab",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            21,
+            13,
+            23
+          ],
+          "group": [
+            13,
+            21
+          ],
+          "direction": "ba",
+          "target": 11,
+          "early_pred": 11,
+          "late_pred": 11
+        },
+        {
+          "tokens": [
+            17,
+            21,
+            23
+          ],
+          "group": [
+            17,
+            21
+          ],
+          "direction": "ab",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            21,
+            17,
+            23
+          ],
+          "group": [
+            17,
+            21
+          ],
+          "direction": "ba",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            5,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            5
+          ],
+          "direction": "diag",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            15,
+            21,
+            23
+          ],
+          "group": [
+            15,
+            21
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            21,
+            15,
+            23
+          ],
+          "group": [
+            15,
+            21
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            3,
+            4,
+            23
+          ],
+          "group": [
+            3,
+            4
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            4,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            4
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            0,
+            10,
+            23
+          ],
+          "group": [
+            0,
+            10
+          ],
+          "direction": "ab",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            10,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            10
+          ],
+          "direction": "ba",
+          "target": 10,
+          "early_pred": 10,
+          "late_pred": 10
+        },
+        {
+          "tokens": [
+            0,
+            19,
+            23
+          ],
+          "group": [
+            0,
+            19
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            19,
+            0,
+            23
+          ],
+          "group": [
+            0,
+            19
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            11,
+            18,
+            23
+          ],
+          "group": [
+            11,
+            18
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            18,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            18
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            10,
+            12,
+            23
+          ],
+          "group": [
+            10,
+            12
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            12,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            12
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            1,
+            18,
+            23
+          ],
+          "group": [
+            1,
+            18
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            18,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            18
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            14,
+            14,
+            23
+          ],
+          "group": [
+            14,
+            14
+          ],
+          "direction": "diag",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            4,
+            9,
+            23
+          ],
+          "group": [
+            4,
+            9
+          ],
+          "direction": "ab",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            9,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            9
+          ],
+          "direction": "ba",
+          "target": 13,
+          "early_pred": 13,
+          "late_pred": 13
+        },
+        {
+          "tokens": [
+            5,
+            18,
+            23
+          ],
+          "group": [
+            5,
+            18
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            18,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            18
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            2,
+            13,
+            23
+          ],
+          "group": [
+            2,
+            13
+          ],
+          "direction": "ab",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            13,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            13
+          ],
+          "direction": "ba",
+          "target": 15,
+          "early_pred": 15,
+          "late_pred": 15
+        },
+        {
+          "tokens": [
+            5,
+            17,
+            23
+          ],
+          "group": [
+            5,
+            17
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            17,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            17
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            10,
+            22,
+            23
+          ],
+          "group": [
+            10,
+            22
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            22,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            22
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            1,
+            4,
+            23
+          ],
+          "group": [
+            1,
+            4
+          ],
+          "direction": "ab",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            4,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            4
+          ],
+          "direction": "ba",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            5,
+            16,
+            23
+          ],
+          "group": [
+            5,
+            16
+          ],
+          "direction": "ab",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            16,
+            5,
+            23
+          ],
+          "group": [
+            5,
+            16
+          ],
+          "direction": "ba",
+          "target": 21,
+          "early_pred": 21,
+          "late_pred": 21
+        },
+        {
+          "tokens": [
+            6,
+            11,
+            23
+          ],
+          "group": [
+            6,
+            11
+          ],
+          "direction": "ab",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            11,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            11
+          ],
+          "direction": "ba",
+          "target": 17,
+          "early_pred": 17,
+          "late_pred": 17
+        },
+        {
+          "tokens": [
+            9,
+            13,
+            23
+          ],
+          "group": [
+            9,
+            13
+          ],
+          "direction": "ab",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            13,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            13
+          ],
+          "direction": "ba",
+          "target": 22,
+          "early_pred": 22,
+          "late_pred": 22
+        },
+        {
+          "tokens": [
+            12,
+            20,
+            23
+          ],
+          "group": [
+            12,
+            20
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            20,
+            12,
+            23
+          ],
+          "group": [
+            12,
+            20
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            17,
+            18,
+            23
+          ],
+          "group": [
+            17,
+            18
+          ],
+          "direction": "ab",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            18,
+            17,
+            23
+          ],
+          "group": [
+            17,
+            18
+          ],
+          "direction": "ba",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            8,
+            11,
+            23
+          ],
+          "group": [
+            8,
+            11
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            11,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            11
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            18,
+            21,
+            23
+          ],
+          "group": [
+            18,
+            21
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            21,
+            18,
+            23
+          ],
+          "group": [
+            18,
+            21
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            9,
+            20,
+            23
+          ],
+          "group": [
+            9,
+            20
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            20,
+            9,
+            23
+          ],
+          "group": [
+            9,
+            20
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            1,
+            6,
+            23
+          ],
+          "group": [
+            1,
+            6
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            6,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            6
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            11,
+            16,
+            23
+          ],
+          "group": [
+            11,
+            16
+          ],
+          "direction": "ab",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            16,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            16
+          ],
+          "direction": "ba",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            1,
+            3,
+            23
+          ],
+          "group": [
+            1,
+            3
+          ],
+          "direction": "ab",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            3,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            3
+          ],
+          "direction": "ba",
+          "target": 4,
+          "early_pred": 4,
+          "late_pred": 4
+        },
+        {
+          "tokens": [
+            17,
+            22,
+            23
+          ],
+          "group": [
+            17,
+            22
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            22,
+            17,
+            23
+          ],
+          "group": [
+            17,
+            22
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            19,
+            22,
+            23
+          ],
+          "group": [
+            19,
+            22
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            22,
+            19,
+            23
+          ],
+          "group": [
+            19,
+            22
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            3,
+            9,
+            23
+          ],
+          "group": [
+            3,
+            9
+          ],
+          "direction": "ab",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            9,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            9
+          ],
+          "direction": "ba",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            8,
+            20,
+            23
+          ],
+          "group": [
+            8,
+            20
+          ],
+          "direction": "ab",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            20,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            20
+          ],
+          "direction": "ba",
+          "target": 5,
+          "early_pred": 5,
+          "late_pred": 5
+        },
+        {
+          "tokens": [
+            6,
+            12,
+            23
+          ],
+          "group": [
+            6,
+            12
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            12,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            12
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            11,
+            19,
+            23
+          ],
+          "group": [
+            11,
+            19
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            19,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            19
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            11,
+            20,
+            23
+          ],
+          "group": [
+            11,
+            20
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            20,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            20
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            2,
+            7,
+            23
+          ],
+          "group": [
+            2,
+            7
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            7,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            7
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            6,
+            20,
+            23
+          ],
+          "group": [
+            6,
+            20
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            20,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            20
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            7,
+            11,
+            23
+          ],
+          "group": [
+            7,
+            11
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            11,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            11
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            7,
+            19,
+            23
+          ],
+          "group": [
+            7,
+            19
+          ],
+          "direction": "ab",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            19,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            19
+          ],
+          "direction": "ba",
+          "target": 3,
+          "early_pred": 3,
+          "late_pred": 3
+        },
+        {
+          "tokens": [
+            7,
+            16,
+            23
+          ],
+          "group": [
+            7,
+            16
+          ],
+          "direction": "ab",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            16,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            16
+          ],
+          "direction": "ba",
+          "target": 0,
+          "early_pred": 0,
+          "late_pred": 0
+        },
+        {
+          "tokens": [
+            1,
+            7,
+            23
+          ],
+          "group": [
+            1,
+            7
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            7,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            7
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            10,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            10
+          ],
+          "direction": "diag",
+          "target": 20,
+          "early_pred": 20,
+          "late_pred": 20
+        },
+        {
+          "tokens": [
+            16,
+            16,
+            23
+          ],
+          "group": [
+            16,
+            16
+          ],
+          "direction": "diag",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            1,
+            17,
+            23
+          ],
+          "group": [
+            1,
+            17
+          ],
+          "direction": "ab",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            17,
+            1,
+            23
+          ],
+          "group": [
+            1,
+            17
+          ],
+          "direction": "ba",
+          "target": 18,
+          "early_pred": 18,
+          "late_pred": 18
+        },
+        {
+          "tokens": [
+            4,
+            10,
+            23
+          ],
+          "group": [
+            4,
+            10
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            10,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            10
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            7,
+            22,
+            23
+          ],
+          "group": [
+            7,
+            22
+          ],
+          "direction": "ab",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            22,
+            7,
+            23
+          ],
+          "group": [
+            7,
+            22
+          ],
+          "direction": "ba",
+          "target": 6,
+          "early_pred": 6,
+          "late_pred": 6
+        },
+        {
+          "tokens": [
+            2,
+            10,
+            23
+          ],
+          "group": [
+            2,
+            10
+          ],
+          "direction": "ab",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            10,
+            2,
+            23
+          ],
+          "group": [
+            2,
+            10
+          ],
+          "direction": "ba",
+          "target": 12,
+          "early_pred": 12,
+          "late_pred": 12
+        },
+        {
+          "tokens": [
+            6,
+            19,
+            23
+          ],
+          "group": [
+            6,
+            19
+          ],
+          "direction": "ab",
+          "target": 2,
+          "early_pred": 2,
+          "late_pred": 2
+        },
+        {
+          "tokens": [
+            19,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            19
+          ],
+          "direction": "ba",
+          "target": 2,
+          "early_pred": 2,
+          "late_pred": 2
+        },
+        {
+          "tokens": [
+            16,
+            21,
+            23
+          ],
+          "group": [
+            16,
+            21
+          ],
+          "direction": "ab",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            21,
+            16,
+            23
+          ],
+          "group": [
+            16,
+            21
+          ],
+          "direction": "ba",
+          "target": 14,
+          "early_pred": 14,
+          "late_pred": 14
+        },
+        {
+          "tokens": [
+            4,
+            5,
+            23
+          ],
+          "group": [
+            4,
+            5
+          ],
+          "direction": "ab",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            5,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            5
+          ],
+          "direction": "ba",
+          "target": 9,
+          "early_pred": 9,
+          "late_pred": 9
+        },
+        {
+          "tokens": [
+            11,
+            13,
+            23
+          ],
+          "group": [
+            11,
+            13
+          ],
+          "direction": "ab",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            13,
+            11,
+            23
+          ],
+          "group": [
+            11,
+            13
+          ],
+          "direction": "ba",
+          "target": 1,
+          "early_pred": 1,
+          "late_pred": 1
+        },
+        {
+          "tokens": [
+            3,
+            13,
+            23
+          ],
+          "group": [
+            3,
+            13
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            13,
+            3,
+            23
+          ],
+          "group": [
+            3,
+            13
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            4,
+            15,
+            23
+          ],
+          "group": [
+            4,
+            15
+          ],
+          "direction": "ab",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            15,
+            4,
+            23
+          ],
+          "group": [
+            4,
+            15
+          ],
+          "direction": "ba",
+          "target": 19,
+          "early_pred": 19,
+          "late_pred": 19
+        },
+        {
+          "tokens": [
+            6,
+            10,
+            23
+          ],
+          "group": [
+            6,
+            10
+          ],
+          "direction": "ab",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            10,
+            6,
+            23
+          ],
+          "group": [
+            6,
+            10
+          ],
+          "direction": "ba",
+          "target": 16,
+          "early_pred": 16,
+          "late_pred": 16
+        },
+        {
+          "tokens": [
+            8,
+            22,
+            23
+          ],
+          "group": [
+            8,
+            22
+          ],
+          "direction": "ab",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            22,
+            8,
+            23
+          ],
+          "group": [
+            8,
+            22
+          ],
+          "direction": "ba",
+          "target": 7,
+          "early_pred": 7,
+          "late_pred": 7
+        },
+        {
+          "tokens": [
+            10,
+            21,
+            23
+          ],
+          "group": [
+            10,
+            21
+          ],
+          "direction": "ab",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        },
+        {
+          "tokens": [
+            21,
+            10,
+            23
+          ],
+          "group": [
+            10,
+            21
+          ],
+          "direction": "ba",
+          "target": 8,
+          "early_pred": 8,
+          "late_pred": 8
+        }
+      ]
+    }
+  },
+  "assets": {
+    "early_weights": "early_step5000.bin",
+    "early_manifest": "early_manifest.json",
+    "late_weights": "late_step30000.bin",
+    "late_manifest": "late_manifest.json",
+    "model_meta": "model_meta.json",
+    "parity_fixtures": "web/tests/fixtures/clock_math_parity.json"
+  }
+}

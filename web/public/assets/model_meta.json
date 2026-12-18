@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "project": "NeuroScalpel",
+  "stage": 2,
+  "seed": 1337,
+  "steps": 60000,
+  "checkpoint_path": "checkpoints/model.pt",
+  "checkpoint_sha256": "c6ca0e2d31c066ba1b8400a4f69ba0069a3898eb356512aadb30800552c6c7e1",
+  "model": {
+    "name": "NeuroScalpel-Tiny-2L4H",
+    "architecture": "decoder-only Transformer, Pre-LN, explicit FP32 causal self-attention",
+    "vocab_size": 32,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "head_dim": 16,
+    "d_ff": 128,
+    "max_seq_len": 36,
+    "ln_eps": 0.00001,
+    "gelu": "approximate='tanh'",
+    "params": 73504,
+    "tensors": 38,
+    "head_labels": [
+      "L0H0",
+      "L0H1",
+      "L0H2",
+      "L0H3",
+      "L1H0",
+      "L1H1",
+      "L1H2",
+      "L1H3"
+    ]
+  },
+  "training": {
+    "seed": 1337,
+    "steps": 60000,
+    "locked": true,
+    "retrained_in_stage_2": false,
+    "note": "Stage-1 60k-step checkpoint is locked; Stage-2 only exports and tests parity."
+  },
+  "weights": {
+    "file": "weights.bin",
+    "manifest": "manifest.json",
+    "dtype": "float32",
+    "endianness": "little",
+    "byte_length": 294016,
+    "num_tensors": 38,
+    "total_elements": 73504,
+    "sha256": "976b2dcb97a58b7ff6d4482a8802377eef0db6f951e9880f6b8b005994debdb4"
+  },
+  "markov_rule": [
+    14,
+    31,
+    15,
+    9,
+    6,
+    21,
+    13,
+    12,
+    10,
+    0,
+    25,
+    20,
+    30,
+    26,
+    4,
+    16,
+    8,
+    29,
+    23,
+    3,
+    28,
+    7,
+    19,
+    17,
+    5,
+    11,
+    18,
+    2,
+    1,
+    24,
+    27,
+    22
+  ],
+  "markov_rule_cycle": {
+    "type": "single_32_cycle",
+    "length": 32
+  },
+  "data": {
+    "meta_file": "data/meta.json",
+    "meta": {
+      "seed": 1337,
+      "vocab_size": 32,
+      "seq_min": 24,
+      "seq_max": 32,
+      "gap_min": 1,
+      "gap_max": 6,
+      "markov_rule": [
+        14,
+        31,
+        15,
+        9,
+        6,
+        21,
+        13,
+        12,
+        10,
+        0,
+        25,
+        20,
+        30,
+        26,
+        4,
+        16,
+        8,
+        29,
+        23,
+        3,
+        28,
+        7,
+        19,
+        17,
+        5,
+        11,
+        18,
+        2,
+        1,
+        24,
+        27,
+        22
+      ],
+      "markov_rule_cycle": {
+        "type": "single_32_cycle",
+        "length": 32
+      },
+      "n_train": 20000,
+      "induction_ratio": 0.8,
+      "n_train_ind": 16000,
+      "n_train_ctrl": 4000,
+      "n_dev_ind": 200,
+      "n_test_ind": 500,
+      "n_control_exhaustive": 288,
+      "control_exhaustive_role": "known_local_rule_exhaustive_control (已知局部规则穷举对照; NOT an unseen validation set)",
+      "rng_seed_streams": {
+        "train_induction": "seed + 100 + i, i=0..15999",
+        "train_control": "seed + 200 + i, i=0..3999",
+        "dev_ind": "seed + 1000000 + i, i=0..199",
+        "test_ind": "seed + 3000000 + i, i=0..499",
+        "pairs_test_j1": "corruption rng seed + 5000000 + i",
+        "pairs_test_j2": "corruption rng seed + 6000000 + i",
+        "pairs_dev_j2": "corruption rng seed + 7000000 + i"
+      },
+      "isolation": {
+        "n_train_ind": 16000,
+        "n_train_ctrl": 4000,
+        "n_dev_ind": 200,
+        "n_test_ind": 500,
+        "full_sequence_overlap": {
+          "train_dev": 0,
+          "train_test": 0,
+          "dev_test": 0
+        },
+        "prefix_overlap_at_first_pred_pos": {
+          "dev_vs_train": 0,
+          "test_vs_train": 0,
+          "dev_vs_test": 0
+        },
+        "prefix_overlap_all_induction_points": {
+          "dev_vs_train": 0,
+          "test_vs_train": 0,
+          "dev_vs_test": 0
+        },
+        "prefix_definition": "prefix up to a pred_pos = tokens[:pred_pos + 1], inclusive of the prediction row token; first_pred_pos = induction_points[0]['pred_pos'] (j = 1).  Full sequence overlap compares complete token tuples.  Prefix counts are numbers of dev/test sequences whose prefix matches any sequence prefix of the other split."
+      }
+    },
+    "isolation_zero_overlap_verified": true,
+    "splits": {
+      "train": {
+        "file": "data/train.jsonl",
+        "n": 20000,
+        "role": "training only (unchanged seed stream)"
+      },
+      "dev_ind": {
+        "file": "data/dev_ind.jsonl",
+        "n": 200,
+        "role": "development set (case selection only)"
+      },
+      "test_ind": {
+        "file": "data/test_ind.jsonl",
+        "n": 500,
+        "role": "unseen final test set"
+      },
+      "control_exhaustive_288": {
+        "file": "data/control_exhaustive_288.jsonl",
+        "n": 288,
+        "role": "known_local_rule_exhaustive_control (已知局部规则穷举对照; NOT an unseen validation set)",
+        "not_unseen_validation": true
+      }
+    }
+  },
+  "g1": {
+    "current_criterion": "G1-v2 dual-head teaching edition (main+backup L1H0+L1H3; local/control L1H2)",
+    "current_verdict": "PASS",
+    "g1_v2": {
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "V2-1",
+          "criterion": "test_ind 全体复制点 Top-1 ≥ 90%",
+          "measured": "94.55%",
+          "threshold": "≥ 90%",
+          "value": 0.9454612005856515,
+          "pass": true
+        },
+        {
+          "id": "V2-2",
+          "criterion": "test_ind 诱导复制点：联合消融 L1H0+L1H3 平均有符号跌幅 ≥ 40 pp",
+          "measured": "63.80 pp",
+          "threshold": "≥ 40 pp",
+          "value": 63.80319283774243,
+          "pass": true
+        },
+        {
+          "id": "V2-3",
+          "criterion": "穷举 288 对照：L1H0+L1H3 消融平均绝对概率变化 mean(|Δp|) ≤ 5 pp",
+          "measured": "1.722 pp (|Δp|>5pp: 7.28%)",
+          "threshold": "≤ 5 pp",
+          "value": 1.7217124540190147,
+          "pass": true
+        },
+        {
+          "id": "V2-4",
+          "criterion": "激活移植 j=1：H0+H3 汇总恢复率 Σ(p_patch−p_corr)/Σ(p_clean−p_corr) ≥ 50%",
+          "measured": "72.55%",
+          "threshold": "≥ 50%",
+          "value": 0.7255216915930905,
+          "pass": true
+        }
+      ]
+    },
+    "g1_v1_original_single_head": {
+      "verdict": "FAIL",
+      "historical_fail": true,
+      "explanation": "历史 G1-v1（原始单头判定）按实记录为 FAIL：最佳单头 L1H3 在 test_ind 诱导复制点上的平均有符号跌幅为 35.89 pp（< 40 pp 门槛），且未找到 src_attn > median 且消融跌幅 < 5 pp 的反直觉头。归纳电路由主备双头 L1H0+L1H3 分担，因此最终验收采用 G1-v2 双头教学版并 PASS；历史 FAIL 结论保留不改写。",
+      "details": {
+        "verdict": "FAIL",
+        "hero_criterion_pass": false,
+        "counter_criterion_pass": false,
+        "best_single_head": {
+          "head": "L1H3",
+          "ind_mean_signed_drop_pp": 35.89136877443538,
+          "ctrl_mean_abs_change_pp": 1.5198257242984794,
+          "best_patching_mean_rescue_pp": 18.501888531862093,
+          "meets_hero_criterion": false
+        },
+        "single_heads_meeting_hero": [],
+        "counter_intuitive_head": null,
+        "src_attn_median": 0.004397964407770214,
+        "reason": "No single Layer-1 head meets the hero criterion (induction signed drop ≥ 40 pp, control mean|Δp| ≤ 5 pp, positive patching rescue); best single head is L1H3 with induction drop 35.89 pp. The induction circuit is split across the main+backup pair L1H0 and L1H3 (see G1-v2). No counter-intuitive head (src_attn > median with induction ablation drop < 5 pp) is found."
+      }
+    },
+    "test_ind_baseline": {
+      "all": {
+        "n": 2732,
+        "mean_prob": 0.7388646176081155,
+        "top1": 0.9454612005856515
+      },
+      "j1": {
+        "n": 500,
+        "mean_prob": 0.4003740438870154,
+        "top1": 0.838
+      },
+      "j2plus": {
+        "n": 2232,
+        "mean_prob": 0.8146913590330932,
+        "top1": 0.9695340501792115
+      }
+    },
+    "control_288_baseline": {
+      "n": 7776,
+      "mean_prob_base": 0.9677693583722774,
+      "mean_prob_ablated": 0.9677693583722774,
+      "top1_base": 1,
+      "top1_ablated": 1,
+      "mean_signed_drop_pp": 0,
+      "mean_abs_change_pp": 0,
+      "frac_gt_5pp": 0,
+      "mean_logit_drop": 0
+    },
+    "patching_test_j1": {
+      "H0": {
+        "n": 500,
+        "mean_prob_clean": 0.4003740438870154,
+        "mean_prob_corrupted": 0.022485663731480598,
+        "mean_prob_patched": 0.0714204818645901,
+        "mean_rescue_pp": 4.893481813310951,
+        "aggregate_recovery_rate": 0.12949542961063912,
+        "patched_top1_rate": 0.14,
+        "clean_top1_rate": 0.838,
+        "corrupted_top1_rate": 0.01,
+        "subset_n": 389,
+        "subset_mean_recovery": 0.1388766874447837,
+        "sum_damage": 188.94419007776742,
+        "sum_rescue": 24.46740906655475
+      },
+      "H3": {
+        "n": 500,
+        "mean_prob_clean": 0.4003740438870154,
+        "mean_prob_corrupted": 0.022485663731480598,
+        "mean_prob_patched": 0.09594085027460823,
+        "mean_rescue_pp": 7.345518654312764,
+        "aggregate_recovery_rate": 0.1943832898828333,
+        "patched_top1_rate": 0.208,
+        "clean_top1_rate": 0.838,
+        "corrupted_top1_rate": 0.01,
+        "subset_n": 389,
+        "subset_mean_recovery": 0.19853282115838056,
+        "sum_damage": 188.94419007776742,
+        "sum_rescue": 36.72759327156382
+      },
+      "H0+H3": {
+        "n": 500,
+        "mean_prob_clean": 0.4003740438870154,
+        "mean_prob_corrupted": 0.022485663731480598,
+        "mean_prob_patched": 0.2966518805352971,
+        "mean_rescue_pp": 27.41662168038165,
+        "aggregate_recovery_rate": 0.7255216915930905,
+        "patched_top1_rate": 0.736,
+        "clean_top1_rate": 0.838,
+        "corrupted_top1_rate": 0.01,
+        "subset_n": 389,
+        "subset_mean_recovery": 0.7414621035135591,
+        "sum_damage": 188.94419007776742,
+        "sum_rescue": 137.08310840190825
+      },
+      "H0+H2+H3": {
+        "n": 500,
+        "mean_prob_clean": 0.4003740438870154,
+        "mean_prob_corrupted": 0.022485663731480598,
+        "mean_prob_patched": 0.4028450778657571,
+        "mean_rescue_pp": 38.03594141342764,
+        "aggregate_recovery_rate": 1.0065390578501634,
+        "patched_top1_rate": 0.84,
+        "clean_top1_rate": 0.838,
+        "corrupted_top1_rate": 0.01,
+        "subset_n": 389,
+        "subset_mean_recovery": 1.0088782588160798,
+        "sum_damage": 188.94419007776742,
+        "sum_rescue": 190.17970706713822
+      }
+    },
+    "patching_test_j2": {
+      "H0": {
+        "n": 500,
+        "mean_prob_clean": 0.8333455313971717,
+        "mean_prob_corrupted": 0.005211495299854562,
+        "mean_prob_patched": 0.09165056284916681,
+        "mean_rescue_pp": 8.643906754931226,
+        "aggregate_recovery_rate": 0.1043781124570932,
+        "patched_top1_rate": 0.116,
+        "clean_top1_rate": 0.97,
+        "corrupted_top1_rate": 0,
+        "subset_n": 486,
+        "subset_mean_recovery": 0.1048170496830501,
+        "sum_damage": 414.0670180486586,
+        "sum_rescue": 43.21953377465613
+      },
+      "H3": {
+        "n": 500,
+        "mean_prob_clean": 0.8333455313971717,
+        "mean_prob_corrupted": 0.005211495299854562,
+        "mean_prob_patched": 0.19023038061847547,
+        "mean_rescue_pp": 18.501888531862093,
+        "aggregate_recovery_rate": 0.22341659351491577,
+        "patched_top1_rate": 0.272,
+        "clean_top1_rate": 0.97,
+        "corrupted_top1_rate": 0,
+        "subset_n": 486,
+        "subset_mean_recovery": 0.21741752165075007,
+        "sum_damage": 414.0670180486586,
+        "sum_rescue": 92.50944265931045
+      },
+      "H0+H3": {
+        "n": 500,
+        "mean_prob_clean": 0.8333455313971717,
+        "mean_prob_corrupted": 0.005211495299854562,
+        "mean_prob_patched": 0.6971320981470344,
+        "mean_rescue_pp": 69.19206028471798,
+        "aggregate_recovery_rate": 0.8355176489399473,
+        "patched_top1_rate": 0.906,
+        "clean_top1_rate": 0.97,
+        "corrupted_top1_rate": 0,
+        "subset_n": 486,
+        "subset_mean_recovery": 0.8282344499979948,
+        "sum_damage": 414.0670180486586,
+        "sum_rescue": 345.96030142358995
+      },
+      "H0+H2+H3": {
+        "n": 500,
+        "mean_prob_clean": 0.8333455313971717,
+        "mean_prob_corrupted": 0.005211495299854562,
+        "mean_prob_patched": 0.8346494108695915,
+        "mean_rescue_pp": 82.9437915569737,
+        "aggregate_recovery_rate": 1.0015744787867487,
+        "patched_top1_rate": 0.97,
+        "clean_top1_rate": 0.97,
+        "corrupted_top1_rate": 0,
+        "subset_n": 486,
+        "subset_mean_recovery": 1.0033174370690547,
+        "sum_damage": 414.0670180486586,
+        "sum_rescue": 414.7189577848685
+      }
+    },
+    "reports": {
+      "summary_md": "reports/summary.md",
+      "g1_selection_json": "reports/g1_selection.json"
+    }
+  },
+  "parity_max_abs_diff": 0.0000029463775634841483,
+  "parity_status": "PASS",
+  "parity_protocol": {
+    "hard_threshold_logits_max_abs": 0.0001,
+    "target_stretch_logits_max_abs": 0.00001,
+    "reference_runtime": "PyTorch CPU FP32 (explicit matmul, no fused attention)",
+    "reference_torch_num_threads": 1,
+    "engine": "pure TypeScript Float32Array (web/src/engine/)",
+    "fixtures": "web/tests/fixtures/parity_fixtures.json",
+    "report_path": "reports/parity_report.json",
+    "measured": {
+      "logits_max_abs": 0.0000029463775634841483,
+      "probs_max_abs": 3.271888733280548e-7,
+      "attention_max_abs": 3.6890182497639756e-7,
+      "worst_run": "induction_test000_j1/corrupted",
+      "n_fixtures": 4,
+      "n_runs": 30
+    }
+  },
+  "assets": {
+    "weights": "weights.bin",
+    "manifest": "manifest.json",
+    "model_meta": "model_meta.json",
+    "cases": "cases.json",
+    "eval_probes": "eval_probes.json",
+    "parity_fixtures": "web/tests/fixtures/parity_fixtures.json"
+  },
+  "parity_max_abs_diff_probs": 3.271888733280548e-7,
+  "parity_max_abs_diff_attention": 3.6890182497639756e-7,
+  "parity_target_1e5_pass": true,
+  "parity_checked_at": "2026-12-17T16:33:08.596Z",
+  "parity_report": "reports/parity_report.json",
+  "parity_fixtures": 4,
+  "parity_runs": 30
+}

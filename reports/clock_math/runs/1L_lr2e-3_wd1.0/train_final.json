@@ -1,0 +1,40 @@
+{
+  "step": 40000,
+  "wall_s": 234.73402400000487,
+  "train": {
+    "group_accuracy": 1.0,
+    "ordered_accuracy": 1.0,
+    "legal_prob_sum": 0.9994759559631348,
+    "group_legal_prob_sum": 0.9994615174560662,
+    "n_groups": 166,
+    "n_ordered": 319,
+    "n_correct_ordered": 319,
+    "loss": 0.02944452501833439
+  },
+  "dev": {
+    "group_accuracy": 0.9454545454545454,
+    "ordered_accuracy": 0.9528301954269409,
+    "legal_prob_sum": 0.9982523918151855,
+    "group_legal_prob_sum": 0.9979981796307997,
+    "n_groups": 55,
+    "n_ordered": 106,
+    "n_correct_ordered": 101,
+    "loss": 0.25890907645225525
+  },
+  "snapshots": [
+    "step_00000.pt",
+    "step_00100.pt",
+    "step_00200.pt",
+    "step_00400.pt",
+    "step_00800.pt",
+    "step_01200.pt",
+    "step_02000.pt",
+    "step_03000.pt",
+    "step_05000.pt",
+    "step_08000.pt",
+    "step_12000.pt",
+    "step_20000.pt",
+    "step_30000.pt",
+    "step_40000.pt"
+  ]
+}

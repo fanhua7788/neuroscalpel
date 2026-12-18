@@ -1,0 +1,16 @@
+# NeuroScalpel Stage-1 — third-party dependencies
+# Python 3.14.8 (C:\Users\fu\AppData\Local\Python\pythoncore-3.14-64)
+# Core runtime (PyTorch CPU build):
+#   python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 tqdm
+torch==2.15.0+cpu
+numpy==2.5.5
+# tqdm was pulled in by the same pip invocation above (installed in Python's
+# Scripts dir).  We do not import it in src/*.py but it sits in the env.
+tqdm==4.66.5
+
+# --- Auxiliary extensions (analysis / plotting / testing) -------------------
+# Installed via: python -m pip install matplotlib pandas scipy pytest
+matplotlib==3.11.2   # loss curves, ablation bar charts, attention heatmaps
+pandas==3.1.2        # tabular analysis of reports/*.csv
+scipy==1.18.1        # significance tests (e.g. paired tests on ablation drops)
+pytest==9.2.0        # regression tests for the Python reference forward

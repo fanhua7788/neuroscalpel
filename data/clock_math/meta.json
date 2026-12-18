@@ -1,0 +1,73 @@
+{
+  "task": "clock_math_mod23",
+  "vocab_size": 32,
+  "seq_len": 3,
+  "eq_token": 23,
+  "mod": 23,
+  "seed": 2026,
+  "rng_method": "np.random.default_rng(2026); sequential full permutations; first attempt (index 1-based) whose train+dev jointly cover all 23 digits and all 23 residues accepted",
+  "accepted_attempt": 5,
+  "split_counts_groups": {
+    "train": 166,
+    "dev": 55,
+    "locked_test": 55
+  },
+  "split_counts_ordered": {
+    "train": 319,
+    "dev": 106,
+    "locked_test": 104
+  },
+  "metric_conventions": {
+    "softmax_vocab": "all 32 vocab entries (no masking)",
+    "top1": "argmax over all 32 entries; prediction outside 0..22 counts as wrong",
+    "legal_prob": "sum(p[0..22]) recorded separately",
+    "accuracy": "group-equal-weight: average both directions per group (diag counted once), then arithmetic mean over groups"
+  },
+  "locked_test_sha256": "292f74b51c4c49d56c77cc513b20484d8092b22696dc3a5856c6e4a363594e52",
+  "sealed": true,
+  "audit": {
+    "unordered_group_intersections": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "ordered_problem_intersections": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "same_split_violations": 0,
+    "coverage": {
+      "train": {
+        "all_digits": 23,
+        "all_residues": 23,
+        "covers_all": true
+      },
+      "dev": {
+        "all_digits": 23,
+        "all_residues": 23,
+        "covers_all": true
+      },
+      "locked_test": {
+        "all_digits": 22,
+        "all_residues": 21,
+        "covers_all": false
+      }
+    },
+    "total_ordered_problems": 529,
+    "n_groups": {
+      "train": 166,
+      "dev": 55,
+      "locked_test": 55
+    },
+    "n_ordered": {
+      "train": 319,
+      "dev": 106,
+      "locked_test": 104
+    }
+  },
+  "files": {
+    "train.jsonl": "5e59458762ce7f2c8199cad0224e63a0bc86c41dee8cdc54943ac141a2f317ae",
+    "dev.jsonl": "a037f45dac92999f7ff9a8bd7478e78b5c4aec35264b424360408a21934cd40a"
+  }
+}

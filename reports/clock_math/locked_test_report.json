@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-16T14:40:22.767258+00:00",
+  "sealed_one_time": true,
+  "freeze_manifest": "reports/clock_math/freeze_manifest.json",
+  "freeze_manifest_sha256": "506de31ebc87d9976d2d1a3f21e3106e3e5814e7c26844d4e538d95dbf432104",
+  "run_name": "1L_lr2e-3_wd1.0",
+  "metric_conventions": {
+    "softmax_vocab": "all 32 vocab entries, NO masking",
+    "top1": "argmax over all 32 entries; prediction outside 0..22 counts as wrong",
+    "legal_prob": "sum(p[0..22]) recorded separately",
+    "group_accuracy": "group-equal-weight: mean over unordered groups of mean direction accuracy (diagonal counted once)",
+    "ordered_accuracy": "mean over ordered problems"
+  },
+  "locked_test": {
+    "file": "data/clock_math/locked_test.jsonl",
+    "sha256": "292f74b51c4c49d56c77cc513b20484d8092b22696dc3a5856c6e4a363594e52",
+    "n_groups": 55,
+    "n_ordered": 104
+  },
+  "snapshots": {
+    "early_step5000": {
+      "path": "checkpoints/clock_math/1L_lr2e-3_wd1.0/step_05000.pt",
+      "checkpoint_sha256": "6e3801b8d3f91edb674ff1184be56c8c128959d77f56ca0cb6be40aff158874a",
+      "step": 5000,
+      "group_accuracy": 0.12727272727272726,
+      "ordered_accuracy": 0.125,
+      "legal_prob_sum": 0.9969427585601807,
+      "n_ordered_correct": 13,
+      "n_ordered": 104,
+      "n_groups": 55,
+      "n_pred_outside_0_22": 0
+    },
+    "late_step30000": {
+      "path": "checkpoints/clock_math/1L_lr2e-3_wd1.0/step_30000.pt",
+      "checkpoint_sha256": "1158f6ed1cd8baaa219f110e875f5e00b99a70664c350701bd2d22b451c1800c",
+      "step": 30000,
+      "group_accuracy": 1.0,
+      "ordered_accuracy": 1.0,
+      "legal_prob_sum": 0.9982020258903503,
+      "n_ordered_correct": 104,
+      "n_ordered": 104,
+      "n_groups": 55,
+      "n_pred_outside_0_22": 0
+    }
+  },
+  "early_vs_late": {
+    "group_accuracy_gap_pp": 87.2727,
+    "ordered_accuracy_gap_pp": 87.5,
+    "legal_prob_sum_gap": 0.001259
+  },
+  "preset_a_tier_thresholds": {
+    "late_group_equal_weight_accuracy_min": 0.8,
+    "late_minus_early_group_accuracy_min_pp": 20.0,
+    "late_ge_min": true,
+    "gap_ge_min": true,
+    "verdict": "PASS"
+  },
+  "a_tier_final_verdict": "PASS",
+  "step30000_single_head_ablation_observation": {
+    "L0H0": {
+      "group_accuracy": 0.18181818181818182,
+      "ordered_accuracy": 0.19230769574642181,
+      "legal_prob_sum": 0.9951856136322021,
+      "group_acc_delta_pp": -81.8182,
+      "ordered_acc_delta_pp": -80.7692,
+      "legal_prob_delta": -0.003016,
+      "n_ordered_correct": 20,
+      "n_ordered": 104
+    },
+    "L0H1": {
+      "group_accuracy": 0.21818181818181817,
+      "ordered_accuracy": 0.2211538404226303,
+      "legal_prob_sum": 0.9955161213874817,
+      "group_acc_delta_pp": -78.1818,
+      "ordered_acc_delta_pp": -77.8846,
+      "legal_prob_delta": -0.002686,
+      "n_ordered_correct": 23,
+      "n_ordered": 104
+    },
+    "L0H2": {
+      "group_accuracy": 0.32727272727272727,
+      "ordered_accuracy": 0.32692307233810425,
+      "legal_prob_sum": 0.9946981072425842,
+      "group_acc_delta_pp": -67.2727,
+      "ordered_acc_delta_pp": -67.3077,
+      "legal_prob_delta": -0.003504,
+      "n_ordered_correct": 34,
+      "n_ordered": 104
+    },
+    "L0H3": {
+      "group_accuracy": 0.2909090909090909,
+      "ordered_accuracy": 0.2884615361690521,
+      "legal_prob_sum": 0.9946923851966858,
+      "group_acc_delta_pp": -70.9091,
+      "ordered_acc_delta_pp": -71.1538,
+      "legal_prob_delta": -0.00351,
+      "n_ordered_correct": 30,
+      "n_ordered": 104
+    }
+  },
+  "policy_note": "Single-head ablations are archived observation only; no model/snapshot reselection is performed after reading locked_test.",
+  "locked_test_evaluated": true
+}

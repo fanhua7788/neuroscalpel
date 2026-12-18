@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-17T16:33:03.295Z",
+  "test_file": "web/tests/bench.test.ts (Vitest, Node)",
+  "runtime": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu_model": "Intel(R) Core(TM) i7-14650HX",
+    "cpu_count": 24,
+    "total_memory_gb": 15.73
+  },
+  "engine": {
+    "language": "TypeScript",
+    "arithmetic": "Float32Array explicit small-matrix loops; PyTorch-matching FMA/row-dispatch",
+    "backend": "none (pure TS, zero WASM/ONNX/API)"
+  },
+  "assets": {
+    "weights_file": "web/public/assets/weights.bin",
+    "weights_sha256": "976b2dcb97a58b7ff6d4482a8802377eef0db6f951e9880f6b8b005994debdb4",
+    "weights_bytes": 294016,
+    "eval_probes_file": "web/public/assets/eval_probes.json",
+    "seed": 1337
+  },
+  "probes": {
+    "induction": 50,
+    "control": 50,
+    "source": {
+      "induction": "test_ind.jsonl (unseen test set)",
+      "control": "control_exhaustive_288.jsonl (known 32-cycle local rule exhaustive control; NOT unseen validation)"
+    }
+  },
+  "single_forward": {
+    "source": "eval_probes.induction_probes[probe_idx=0, test_idx=1]",
+    "seq_len": 28,
+    "warmup_iterations": 50,
+    "measured_iterations": 300,
+    "mean_ms": 5.747525999999989,
+    "median_ms": 5.678700000000049,
+    "p95_ms": 6.240000000000009,
+    "p99_ms": 6.758899999999812,
+    "min_ms": 5.396099999999933,
+    "max_ms": 6.911600000000135
+  },
+  "sweep_50_50_single_combo_L1H0_L1H3": {
+    "headset": [
+      "L1H0",
+      "L1H3"
+    ],
+    "headset_note": "zero ablation of pre-W_O z_h, b_O preserved",
+    "n_probes": 100,
+    "forward_breakdown": {
+      "baseline": 100,
+      "zero_ablation": 100,
+      "total": 200
+    },
+    "workload": "For each of 50 induction + 50 control probes: baseline forward + L1H0+L1H3 zero-ablation forward; read target probs at all induction_points / control positions (i -> markov_rule[token[i]]).",
+    "baseline_included": true,
+    "warmup_sweeps": 2,
+    "measured_sweeps": 7,
+    "total_ms_median": 1141.8732,
+    "total_ms_mean": 1139.785242857143,
+    "total_ms_min": 1134.7031000000006,
+    "total_ms_max": 1142.4687000000004,
+    "ms_per_forward_median": 5.709366,
+    "ms_per_probe_median": 11.418732,
+    "sweep_samples_ms": [
+      1141.8732,
+      1142.4687000000004,
+      1142.3979,
+      1142.0290999999997,
+      1134.7031000000006,
+      1139.226999999999,
+      1135.797700000001
+    ]
+  },
+  "sweep_50_50_naive_all8_single_heads": {
+    "heads": [
+      "L0H0",
+      "L0H1",
+      "L0H2",
+      "L0H3",
+      "L1H0",
+      "L1H1",
+      "L1H2",
+      "L1H3"
+    ],
+    "n_probes": 100,
+    "forward_breakdown": {
+      "baseline": 100,
+      "zero_ablation": 800,
+      "total": 900
+    },
+    "workload": "Naive full scan: for each of 50 induction + 50 control probes, 1 baseline forward + 8 single-head zero-ablation forwards (L0H0..L1H3); read target probs at all points.",
+    "baseline_included": true,
+    "warmup_sweeps": 1,
+    "measured_sweeps": 3,
+    "total_ms_median": 5151.5494,
+    "total_ms_mean": 5149.867399999999,
+    "total_ms_min": 5141.6774000000005,
+    "total_ms_max": 5156.375399999997,
+    "ms_per_forward_median": 5.7239437777777775,
+    "ms_per_probe_median": 51.515494,
+    "sweep_samples_ms": [
+      5141.6774000000005,
+      5151.5494,
+      5156.375399999997
+    ]
+  },
+  "comparison": {
+    "single_forward_median_ms": 5.678700000000049,
+    "single_combo_sweep_median_ms": 1141.8732,
+    "naive_all8_sweep_median_ms": 5151.5494,
+    "all8_over_single_combo_time_ratio": 4.511489892222709,
+    "all8_over_single_combo_forward_ratio": 4.5,
+    "single_combo_ms_per_forward": 5.709366,
+    "all8_ms_per_forward": 5.7239437777777775
+  },
+  "notes": [
+    "Timing measured in Node/Vitest on the pure TypeScript Float32Array engine (no browser JIT warmup/bundle difference).",
+    "Control probes are a fixed-seed sample of the known 32-cycle exhaustive control set, not an unseen validation set.",
+    "Single combo sweep always includes the baseline forward needed to compute probability drops.",
+    "Use measured single_forward / single_combo timings to set default batch scan sizes; naive all-8 is ~4.5x the forward count of a single combo scan."
+  ]
+}
